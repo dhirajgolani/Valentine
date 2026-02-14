@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Ankita ❤️</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.gallery img {
+  width: 110px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: hotpink;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+.selected {
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="screen0">
+  <div class="gallery">
+    <img src="pic1.jpeg">
+    <img src="pic2.jpeg">
+    <img src="pic3.jpeg">
+  </div>
+  <h2>I am always in awe of how beautiful you look ❤️</h2>
+  <button onclick="startExperience()">Continue</button>
+</div>
+
+<div class="container hidden" id="questionContainer">
+  <h2 id="questionText"></h2>
+  <div id="options"></div>
+  <div id="extraControl"></div>
+</div>
+
+<div class="container hidden" id="finalScreen">
+  <h2>❤️</h2>
+  <p>
+  There will never come a time when I do not want more of you.
+  I know I fight with you and sometimes make you cry.
+  I cannot promise that I will never do that again.
+  Sometimes it is ego. Sometimes i dont know what.
+  But in all those moments, I have always loved you.
+
+  love you babe.
+  I will always cherish you.
+  Happy Valentine's Day, love.
+  </p>
+</div>
+
+<script>
+
+const questions = [
+{
+q: "1. Will you be my Valentine?",
+options: ["Yes ❤️", "No"],
+correct: 0
+},
+{
+q: "2. Who is Kaleshi in our relationship?",
+options: ["Dhiraj", "Ankita"],
+correct: 1
+},
+{
+q: "3. How much does Dhiraj love you?",
+options: [
+"Jinna Punjab ch lassi pyaari hundi ae ❤️",
+"Jinna Chandigarh di raat sohni hundi ae 🌙",
+"Jinna pind wali maa da pyaar hunda ae 💛",
+"Unna hi nahi... us ton vi vadh ke 🔥"
+],
+correct: 3
+},
+{
+q: "4. What makes Dhiraj die for?",
+options: [
+"Your curves",
+"Your adaah",
+"Just you",
+"All of you"
+],
+multi: true
+},
+{
+q: "5. What does Ankita want?",
+options: [
+"Me time",
+"Kalesh se chutkara",
+"Dhiraj"
+],
+correct: 2
+},
+{
+q: "6. On a scale of 1 to 3, how sexy is Dhiraj?",
+options: ["1", "2", "3"],
+correct: 2
+}
+];
+
+let currentQuestion = 0;
+
+function startExperience() {
+document.getElementById("screen0").classList.add("hidden");
+document.getElementById("questionContainer").classList.remove("hidden");
+loadQuestion();
+}
+
+function moveButton(btn) {
+const padding = 10;
+const maxX = window.innerWidth - btn.offsetWidth - padding;
+const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+btn.style.position = "fixed";
+btn.style.left = Math.random() * maxX + "px";
+btn.style.top = Math.random() * maxY + "px";
+}
+
+function attachInfiniteMove(btn) {
+
+function triggerMove(e){
+e.preventDefault();
+moveButton(btn);
+}
+
+btn.addEventListener("mouseenter", triggerMove);
+btn.addEventListener("touchstart", triggerMove, {passive:false});
+}
+
+function loadQuestion() {
+
+const q = questions[currentQuestion];
+document.getElementById("questionText").innerText = q.q;
+
+const optionsDiv = document.getElementById("options");
+const extraDiv = document.getElementById("extraControl");
+
+optionsDiv.innerHTML = "";
+extraDiv.innerHTML = "";
+
+if(q.multi){
+
+q.options.forEach(option => {
+
+let btn = document.createElement("button");
+btn.innerText = option;
+
+btn.onclick = function(){
+btn.classList.toggle("selected");
+
+if(document.querySelectorAll(".selected").length > 0 
+   && !document.getElementById("continueBtn")){
+
+let cont = document.createElement("button");
+cont.id = "continueBtn";
+cont.innerText = "Continue ❤️";
+cont.onclick = nextQuestion;
+extraDiv.appendChild(cont);
+}
+};
+
+optionsDiv.appendChild(btn);
+});
+
+}
+else {
+
+q.options.forEach((option, index) => {
+
+let btn = document.createElement("button");
+btn.innerText = option;
+
+if(index === q.correct){
+btn.onclick = nextQuestion;
+} else {
+attachInfiniteMove(btn);
+}
+
+optionsDiv.appendChild(btn);
+});
+
+}
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}
+else {
+document.getElementById("questionContainer").classList.add("hidden");
+document.body.style.background = "#ff4d6d";
+document.getElementById("finalScreen").classList.remove("hidden");
+}
+}
+
+</script>
+
+</body>
+</html>
